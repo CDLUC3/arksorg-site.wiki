@@ -1,0 +1,26 @@
+@startuml
+!include <C4/C4_Context>
+
+Person(user, "User")
+Person(admin, "Administrator")
+Person_Ext(curator, "NAAN Curator")
+Person(editor, "Content Editor")
+Person(dev, "Developer")
+System_Boundary(arksite, "arks.org") {
+    System(arks, "arks.org", "arks.org content and ARK identifier resolver service.")
+    System(content, "arks.github.io", "Source of content\narks-org/arks.github.io")
+    System(rslv, "resolver", "Resolver service source CDLUC3/resolver")
+    System_Ext(naans, "NAAN Registry", "Source of truth for ARK identifier prefix resolvers CDLUC3/naans-priv")
+    System_Ext(hiera, "UC3Ops Hiera", "Puppet (and ansible)\nCDLUC3/uc3-ops-puppet-hiera")
+}
+Rel(dev, arksite, "Maintain, improve")
+Rel_U(user, arks, "Read site content, resolve ARK identifiers")
+Rel(admin, hiera, "Deploy and update site")
+Rel(hiera, arks, "Builds")
+Rel(curator, naans, "Maintains")
+Rel(naans, arks, "Informs arks.org resolver")
+Rel(editor, content, "Edit site content")
+Rel(content, arks, "Source of site content")
+Rel_L(rslv, arks, "ARK resolution implementation")
+
+@enduml

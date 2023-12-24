@@ -1,0 +1,32 @@
+@startuml
+!include <C4/C4_Container>
+
+Person(admin, "Administrator")
+System_Boundary(ark, "arks.org") {
+    Container(arks, "arks.org", "arks.org content and ARK identifier resolver service.")
+    Container(arksorg, "arks.github.io", "arks-org/arks.github.io")
+    Container(arkscfg, "arksorg-site", "CDLUC3/arksorg-site")
+}
+System_Ext(naansp, "NAAN Registry", "Source of truth for ARK identifier prefix resolvers.")
+System_Ext(naans, "Public NAAN Registry", "Source of truth for ARK identifier prefix resolvers.")
+
+System_Ext(hiera, "UC3Ops Hiera", "Puppet CDLUC3/uc3-ops-puppet-hiera")
+System_Ext(ansible, "UC3Ops Ansible", "Ansible CDLUC3/uc3-ops-puppet-modules")
+
+Person(dev, "Developer")
+
+Rel(arksorg, arks, "Web page content")
+Rel(arkscfg, arks, "Resolver service and configuration")
+Rel(admin, arks, "Maintain site")
+Rel(admin, hiera, "Deploy and update site")
+Rel(admin, ansible, "Site layout and configuration")
+Rel(dev, arksorg, "Develop")
+Rel(dev, arkscfg, "Develop")
+Rel(dev, hiera, "Edit")
+Rel(dev, ansible, "Edit")
+Rel(dev, arks, "Touch")
+Rel(hiera, ansible, "Uses")
+Rel(hiera, arks, "Builds")
+Rel(naansp, naans, "Export public information")
+Rel(naans, arks, "Informs arks.org resolver")
+@enduml
